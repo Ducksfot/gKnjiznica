@@ -10,10 +10,14 @@
 
     <h2>Dodaj igro</h2>
 
-    <form method="post">
+    <form method="POST">
 
         <p>Ime igre:
             <input type="text" name="ime">
+        </p>
+
+        <p>Oznake (ločene z vejico):
+            <input type="text" name="oznake" size="50" placeholder="souls-like, težka, open world">
         </p>
 
         <p>Developer:
@@ -63,6 +67,7 @@
             <th>Tip</th>
             <th>Ure</th>
             <th>Ocena</th>
+            <th>Oznake</th>
         </tr>
 
         {% for id in igre %}
@@ -73,6 +78,7 @@
             <td>{{ igre[id].tip }}</td>
             <td>{{ igre[id].ure }}</td>
             <td>{{ igre[id].ocena }}/5</td>
+            <td>{{ igre[id].oznake|join(", ") }}</td>
         </tr>
         {% endfor %}
     </table>
