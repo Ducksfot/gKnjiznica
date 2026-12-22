@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>gKnjižnica</title>
+</head>
+<body>
+
+    <h1>gKnjižnica</h1>
+
+    <h2>Dodaj igro</h2>
+
+    <form method="post">
+
+        <p>Ime igre:
+            <input type="text" name="ime">
+        </p>
+
+        <p>Developer:
+            <input type="text" name="developer">
+        </p>
+
+        <p>Ure igranja:
+            <input type="number" name="ure">
+        </p>
+
+        <p>Igrana platforma:
+            <select name="platforma">
+                {% for p in platforme %}
+                    <option value="{{ p }}">{{ p }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>Ocena:
+            <select name="ocena">
+                {% for o in ocene %}
+                    <option value="{{ o }}">{{ o }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>Tip igre:
+            <select name="tip">
+                {% for t in tipi %}
+                    <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p><button type="submit">Dodaj igro</button></p>
+    </form>
+
+    <h2>Moje igre</h2>
+
+    <table border="1">
+        <tr>
+            <th>Ime</th>
+            <th>Developer</th>
+            <th>Platforma</th>
+            <th>Tip</th>
+            <th>Ure</th>
+            <th>Ocena</th>
+        </tr>
+
+        {% for id in igre %}
+        <tr>
+            <td>{{ igre[id].ime }}</td>
+            <td>{{ igre[id].developer }}</td>
+            <td>{{ igre[id].platforma }}</td>
+            <td>{{ igre[id].tip }}</td>
+            <td>{{ igre[id].ure }}</td>
+            <td>{{ igre[id].ocena }}/5</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
