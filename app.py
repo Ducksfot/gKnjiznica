@@ -13,10 +13,6 @@ igre = {
     }
 }
 
-PLATFORME = ["PC", "Console", "Handheld"]
-TIPI_IGER = ["singleplayer", "multiplayer", "coop"]
-OCENE = ["1", "2", "3", "4", "5"]
-
 @app.route("/", methods=["GET", "POST"])
 def index():
 
@@ -35,13 +31,7 @@ def index():
 
         return redirect("/")
 
-    return render_template(
-        "index.html",
-        igre=igre,
-        platforme=PLATFORME,
-        tipi=TIPI_IGER,
-        ocene=OCENE,
-    )
+    return render_template("index.html", igre=igre)
 
 
 if __name__ == "__main__":

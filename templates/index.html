@@ -26,25 +26,27 @@
 
         <p>Igrana platforma:
             <select name="platforma">
-                {% for p in platforme %}
-                    <option value="{{ p }}">{{ p }}</option>
-                {% endfor %}
+                <option value="PC">PC</option>
+                <option value="Console">Console</option>
+                <option value="Handheld">Handheld</option>
             </select>
         </p>
 
         <p>Ocena:
             <select name="ocena">
-                {% for o in ocene %}
-                    <option value="{{ o }}">{{ o }}</option>
-                {% endfor %}
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
             </select>
         </p>
 
         <p>Tip igre:
             <select name="tip">
-                {% for t in tipi %}
-                    <option value="{{ t }}">{{ t }}</option>
-                {% endfor %}
+                <option value="singleplayer">singleplayer</option>
+                <option value="multiplayer">multiplayer</option>
+                <option value="coop">coop</option>
             </select>
         </p>
 
